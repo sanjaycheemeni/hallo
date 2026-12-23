@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hallo/controllers/call_controller.dart';
+import 'package:hallo/models/call_record.dart';
+import 'package:hallo/views/home/friend_sheet.dart';
 
 import '../../controllers/auth_controller.dart';
 import '../../controllers/friends_controller.dart';
@@ -38,9 +41,9 @@ class _FriendsTabState extends ConsumerState<FriendsTab> {
   }
 
   // Replaced by the real call in Task 4.
-  void _call(UserProfile friend) =>
-      _toast('Calling ${friend.name} comes in a later step.');
-
+  void _call(UserProfile friend, [CallType type = CallType.video]) => ref
+      .read(callControllerProvider.notifier)
+      .call(uid: friend.uid, name: friend.name, type: type);
   @override
   Widget build(BuildContext context) {
     final me = ref.watch(profileProvider).value;
@@ -65,7 +68,11 @@ class _FriendsTabState extends ConsumerState<FriendsTab> {
       children: [
         Row(
           children: [
-            UserAvatar(name: me?.name ?? '', seed: me?.uid ?? ''),
+            UserAvatar(
+              name: me?.name ?? '',
+              seed: me?.uid ?? '',
+              avatar: me?.avatar ?? 0,
+            ),
             const SizedBox(width: AppSpacing.md - 2),
             Expanded(
               child: Column(
@@ -143,7 +150,10 @@ class _FriendsTabState extends ConsumerState<FriendsTab> {
             FriendTile(
               friend: f,
               online: onlineIds.contains(f.uid),
-              onCall: () => _call(f),
+              onVoiceCall: () => _call(f, CallType.voice),
+              onVideoCall: () => _call(f),
+              onOpen: () => showFriendSheet(context, f),
+              isVerified: f.isVerified,
             ),
       ],
     );
@@ -157,13 +167,13 @@ class _Note extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: context.text.bodyMedium?.copyWith(
-            color: context.colors.onSurfaceVariant,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.all(AppSpacing.lg),
+    child: Text(
+      text,
+      textAlign: TextAlign.center,
+      style: context.text.bodyMedium?.copyWith(
+        color: context.colors.onSurfaceVariant,
+      ),
+    ),
+  );
 }

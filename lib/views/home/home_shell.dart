@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hallo/controllers/call_controller.dart';
 import 'package:hallo/controllers/presence_controller.dart';
+import 'package:hallo/models/call_state.dart';
 
 import '../../controllers/nav_controller.dart';
 import '../profile/profile_tab.dart';
@@ -42,11 +44,15 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   Widget build(BuildContext context) {
     ref.watch(presenceDriverProvider);
     final index = ref.watch(navIndexProvider);
+    final inCall = ref.watch(
+      callControllerProvider.select((s) => s.phase != CallPhase.idle),
+    );
 
     return PopScope(
-      canPop: index == 0,
+      canPop: index == 0 && !inCall,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _goTo(0);
+        if (didPop || inCall) return;
+        _goTo(0);
       },
       child: Scaffold(
         body: SafeArea(

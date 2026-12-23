@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hallo/views/profile/blocked_users_screen.dart';
 
 import '../../controllers/auth_controller.dart';
 import '../../controllers/profile_controller.dart';
 import '../../theme/app_button_styles.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
-import 'edit_name_sheet.dart';
+import 'edit_profile_sheet.dart';
+import 'permissions_screen.dart';
 import 'profile_header.dart';
 import 'settings_card.dart';
+import 'support_screen.dart';
 
 class ProfileTab extends ConsumerWidget {
   const ProfileTab({super.key});
@@ -28,12 +31,13 @@ class ProfileTab extends ConsumerWidget {
         ..showSnackBar(SnackBar(content: Text(message)));
     }
 
-    void edit() => showEditNameSheet(context, profile.name);
+    void edit() => showEditProfileSheet(context, profile);
 
-    Widget chevron() => Icon(
-          Icons.chevron_right_rounded,
-          color: context.colors.onSurface,
-        );
+    void open(Widget screen) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+
+    Widget chevron() =>
+        Icon(Icons.chevron_right_rounded, color: context.colors.onSurface);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(
@@ -45,7 +49,12 @@ class ProfileTab extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ProfileHeader(name: profile.name, uid: profile.uid, onEdit: edit),
+          ProfileHeader(
+            name: profile.name,
+            uid: profile.uid,
+            avatar: profile.avatar,
+            onEdit: edit,
+          ),
           Text(
             profile.name,
             textAlign: TextAlign.center,
@@ -99,14 +108,29 @@ class ProfileTab extends ConsumerWidget {
                 tint: context.hallo.tileRose,
                 label: 'Camera and mic',
                 trailing: chevron(),
-                onTap: controller.openPermissionSettings,
+                onTap: () => open(const PermissionsScreen()),
+              ),
+              SettingsRow(
+                icon: Icons.block_rounded,
+                tint: context.hallo.tileLilac,
+                label: 'Blocked users',
+                trailing: chevron(),
+                onTap: () => open(const BlockedUsersScreen()),
+              ),
+              SettingsRow(
+                icon: Icons.help_outline_rounded,
+                tint: context.hallo.tileSand,
+                label: 'Support',
+                trailing: chevron(),
+                onTap: () => open(const SupportScreen()),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
           FilledButton(
             style: AppButtonStyles.dangerSoft,
-            onPressed: () => ref.read(authControllerProvider.notifier).signOut(),
+            onPressed: () =>
+                ref.read(authControllerProvider.notifier).signOut(),
             child: const Text('Log out'),
           ),
         ],

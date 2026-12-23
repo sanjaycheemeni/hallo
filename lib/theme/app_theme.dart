@@ -37,6 +37,10 @@ abstract final class AppTheme {
             fontSize: 30,
             fontWeight: FontWeight.w800,
           ),
+          headlineMedium: GoogleFonts.plusJakartaSans(
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
+          ),
           titleLarge: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.w700,

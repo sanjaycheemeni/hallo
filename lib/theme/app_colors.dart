@@ -7,6 +7,7 @@ abstract final class AppColors {
   static const green = Color(0xFF4FA65B);
   static const greenLight = Color(0xFF6CC478);
   static const greenDark = Color(0xFF17734A);
+  static const softGray = Color(0xFFE8EAE3);
 
   // Neutrals
   static const ink = Color(0xFF232323);
@@ -69,6 +70,17 @@ class HalloColors {
 
   Color get addButton => AppColors.inkButton;
   Color get friendCallOff => const Color(0xFFEDEEE9);
+  Color get selfView => AppColors.ink;
+  Color get welcomeGray => AppColors.softGray;
+
+  Color get onboardingGlow => AppColors.green.withValues(alpha: 0.16);
+  Color get onboardingRing => AppColors.green.withValues(alpha: 0.35);
+
+  Color get welcomeAccent => AppColors.greenDark;
+  Color get welcomeGlow => AppColors.mint.withValues(alpha: 0.55);
+  Color get welcomeCorner => AppColors.mint.withValues(alpha: 0.35);
+  Color get linkGreen => AppColors.greenDark;
+  Color get tileSand => AppColors.sand;
 }
 
 /// Short helpers so screens never write Theme.of(context) in full.

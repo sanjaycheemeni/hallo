@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -12,88 +14,143 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final headline = context.text.displaySmall!;
+    final hallo = context.hallo;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: context.hallo.onboardingBackground,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.xl,
-              AppSpacing.lg,
-              AppSpacing.lg,
+        body: Stack(
+          children: [
+            Positioned(
+              top: -140,
+              right: -120,
+              child: _Disc(size: 320, color: hallo.welcomeCorner),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text.rich(
-                  TextSpan(
-                    style: headline.copyWith(color: context.colors.onPrimary),
-                    children: [
-                      const TextSpan(text: 'SAY HALLO\n'),
-                      TextSpan(
-                        text: 'TO CLOSER\nFRIENDS',
-                        style: TextStyle(color: context.hallo.onboardingAccent),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                    child: Image.asset(
-                      'assets/images/emoji.png',
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                ),
-                Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                      vertical: AppSpacing.sm + 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.hallo.onboardingPill,
-                      borderRadius: BorderRadius.circular(AppRadius.lg + 8),
-                    ),
-                    child: Text(
-                      'Calls are more fun face to face!',
-                      style: context.text.labelLarge?.copyWith(
-                        color: context.colors.onSurface,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xl),
-                FilledButton(
-                  style: AppButtonStyles.greenPill,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const RegisterScreen()),
-                  ),
-                  child: const Text('Get started'),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                TextButton(
-                  style: TextButton.styleFrom(
-                    foregroundColor: context.colors.onPrimary,
-                    textStyle: context.text.labelLarge?.copyWith(
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
-                  ),
-                  child: const Text('I already have an account'),
-                ),
-              ],
+            Positioned(
+              bottom: -400,
+              right: -400,
+              child: _Disc(size: 620, color: hallo.welcomeCorner),
             ),
-          ),
+            Positioned(
+              top: -140,
+              right: -120,
+              child: _Disc(size: 320, color: hallo.welcomeCorner),
+            ),
+            Positioned(
+              top: 240,
+              left: -50,
+              child: _Disc(size: 110, color: hallo.welcomeGray),
+            ),
+            Positioned(
+              top: 330,
+              right: -40,
+              child: _Disc(size: 90, color: hallo.welcomeGray),
+            ),
+            Positioned(
+              bottom: 170,
+              left: -90,
+              child: _Disc(size: 230, color: hallo.welcomeGray),
+            ),
+            Positioned(
+              bottom: 100,
+              right: 50,
+              child: _Disc(size: 36, color: hallo.welcomeGray),
+            ),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg + 4,
+                  AppSpacing.xl + 8,
+                  AppSpacing.lg + 4,
+                  AppSpacing.lg,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Hallo',
+                      style: context.text.displaySmall?.copyWith(
+                        fontSize: 44,
+                        letterSpacing: -1.5,
+                        color: hallo.welcomeAccent,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'Real faces. Real laughs.\nOne tap away.',
+                      style: context.text.bodyLarge?.copyWith(
+                        color: context.colors.onSurface.withValues(alpha: 0.75),
+                        height: 1.45,
+                      ),
+                    ),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, box) {
+                          final d = math.min(
+                            box.maxHeight,
+                            math.min(box.maxWidth, 280.0),
+                          );
+                          return Center(
+                            child: SizedBox(
+                              width: d * 0.655,
+                              height: d * 0.655,
+                              child: Image.asset(
+                                'assets/images/emoji.png',
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        style: AppButtonStyles.greenPill,
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const RegisterScreen(),
+                          ),
+                        ),
+                        child: const Text('Join Hallo'),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm + 4),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        style: AppButtonStyles.outlinePill,
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const LoginScreen(),
+                          ),
+                        ),
+                        child: const Text('Log in'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _Disc extends StatelessWidget {
+  const _Disc({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 }

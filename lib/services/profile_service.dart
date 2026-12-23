@@ -10,8 +10,8 @@ class ProfileService {
   DocumentReference<Map<String, dynamic>> get _doc =>
       _db.collection('users').doc(_auth.currentUser!.uid);
 
-  Future<void> updateName(String name) async {
-    await _doc.update({'name': name});
+  Future<void> updateProfile({required String name, required int avatar}) async {
+    await _doc.update({'name': name, 'avatar': avatar});
     await _auth.currentUser!.updateDisplayName(name);
   }
 

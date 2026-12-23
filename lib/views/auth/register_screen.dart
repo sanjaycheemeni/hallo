@@ -1,5 +1,9 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hallo/core/app_links.dart';
+import 'package:hallo/theme/app_colors.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../controllers/auth_controller.dart';
 import 'auth_widgets.dart';
@@ -18,6 +22,23 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _password = TextEditingController();
   bool _hidePassword = true;
   bool _acceptedTerms = false;
+  late final TapGestureRecognizer _privacyTap = TapGestureRecognizer()
+    ..onTap = _openPrivacy;
+
+  Future<void> _openPrivacy() async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse(AppLinks.privacyPolicy),
+        mode: LaunchMode.inAppWebView,
+      );
+    } catch (_) {}
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Couldn’t open the Privacy Policy.')),
+      );
+    }
+  }
 
   @override
   void initState() {
@@ -32,11 +53,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     _name.dispose();
     _email.dispose();
     _password.dispose();
+    _privacyTap.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    final ok = await ref.read(authControllerProvider.notifier).signUp(
+    final ok = await ref
+        .read(authControllerProvider.notifier)
+        .signUp(
           name: _name.text,
           email: _email.text,
           password: _password.text,
@@ -96,7 +120,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           controlAffinity: ListTileControlAffinity.leading,
           value: _acceptedTerms,
           onChanged: (v) => setState(() => _acceptedTerms = v ?? false),
-          title: const Text('I agree to the Terms and Privacy Policy',style: TextStyle(fontSize: 12),),
+          title: Text.rich(
+            TextSpan(
+              style: context.text.bodySmall,
+              children: [
+                const TextSpan(text: 'I agree to the Terms and '),
+                TextSpan(
+                  text: 'Privacy Policy',
+                  recognizer: _privacyTap,
+                  style: TextStyle(
+                    color: context.hallo.linkGreen,
+                    fontWeight: FontWeight.w700,
+                    decoration: TextDecoration.underline,
+                    decorationColor: context.hallo.linkGreen,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
         AuthError(state.error),
         FilledButton(

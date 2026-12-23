@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../core/avatars.dart';
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
 
@@ -14,12 +15,16 @@ class ProfileController {
   static const maxNameLength = 40;
 
   /// Each method returns an error message, or null when it worked.
-  Future<String?> updateName(String name) async {
+  Future<String?> updateProfile({
+    required String name,
+    required int avatar,
+  }) async {
     final clean = name.trim();
     if (clean.isEmpty) return 'Please enter your name.';
     if (clean.length > maxNameLength) return 'Name is too long.';
+    if (avatar != 0 && !isValidAvatar(avatar)) return 'Pick a valid avatar.';
     try {
-      await _service.updateName(clean);
+      await _service.updateProfile(name: clean, avatar: avatar);
       return null;
     } catch (e) {
       return authErrorMessage(e);

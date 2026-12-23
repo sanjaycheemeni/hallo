@@ -25,7 +25,7 @@ class OnlineStrip extends StatelessWidget {
             onTap: () => onTap(f),
             child: Column(
               children: [
-                OnlineAvatar(name: f.name, seed: f.uid, online: true, size: 56),
+                OnlineAvatar(name: f.name, seed: f.uid, online: true, size: 56,avatar: f.avatar,),
                 const SizedBox(height: AppSpacing.xs + 2),
                 Text(f.name.split(' ').first, style: context.text.bodySmall),
               ],

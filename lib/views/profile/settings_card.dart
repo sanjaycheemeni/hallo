@@ -36,6 +36,7 @@ class SettingsRow extends StatelessWidget {
     required this.label,
     this.trailing,
     this.onTap,
+    this.subtitle,
   });
 
   final IconData icon;
@@ -43,6 +44,7 @@ class SettingsRow extends StatelessWidget {
   final String label;
   final Widget? trailing;
   final VoidCallback? onTap;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +67,21 @@ class SettingsRow extends StatelessWidget {
               child: Icon(icon, size: 20, color: context.colors.onSurface),
             ),
             const SizedBox(width: AppSpacing.md),
-            Expanded(child: Text(label, style: context.text.titleMedium)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: context.text.titleMedium),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      style: context.text.bodySmall?.copyWith(
+                        color: context.colors.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+            ),
             if (trailing != null) trailing!,
           ],
         ),
